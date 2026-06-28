@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobHub - 국내 취업 사이트 모음</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Glow Effects -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i data-lucide="layers" class="logo-icon"></i>
+        <span>Job<span>Hub</span></span>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" aria-label="테마 전환">
+          <i data-lucide="sun" id="sunIcon"></i>
+          <i data-lucide="moon" id="moonIcon" style="display: none;"></i>
+        </button>
+        <button id="bookmarkSidebarToggleBtn" class="bookmark-toggle-btn">
+          <i data-lucide="star"></i>
+          <span>즐겨찾기</span>
+          <span id="bookmarkCount" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1>국내 모든 취업 사이트,<br><span class="gradient-text">한곳에서 스마트하게</span></h1>
+      <p class="subtitle">종합 포털부터 IT/스타트업, 프리랜서, 분야별 특화 사이트까지 한눈에 비교하고 바로 이동하세요.</p>
+      
+      <!-- Search Box -->
+      <div class="search-container-wrapper">
+        <div class="search-container">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="searchInput" placeholder="사이트명, 태그, 키워드로 검색해보세요..." autocomplete="off">
+          <button id="clearSearchBtn" class="clear-search-btn" style="display: none;">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters & Main Area -->
+    <section class="main-section">
+      <!-- Category Tabs -->
+      <div class="category-tabs-container">
+        <div class="category-tabs" id="categoryTabs">
+          <!-- Dynamic category tabs will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Result Counter -->
+      <div class="results-meta">
+        <p class="results-count">검색 결과 <span id="siteCount">0</span>개</p>
+      </div>
+
+      <!-- Grid Cards -->
+      <div class="sites-grid" id="sitesGrid">
+        <!-- Dynamic job site cards will be loaded here -->
+      </div>
+
+      <!-- No Results State -->
+      <div class="no-results" id="noResults" style="display: none;">
+        <i data-lucide="search-code" class="no-results-icon"></i>
+        <h3>검색 결과가 없습니다</h3>
+        <p>다른 키워드나 태그를 입력하거나 필터를 변경해 보세요.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bookmark Sidebar -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="bookmark-sidebar" id="bookmarkSidebar">
+    <div class="sidebar-header">
+      <h3><i data-lucide="star" style="color: var(--color-star); fill: var(--color-star);"></i> 즐겨찾기 목록</h3>
+      <button id="closeSidebarBtn" class="icon-btn">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="sidebar-body">
+      <div id="bookmarkList" class="bookmark-list">
+        <!-- Bookmarked items will go here -->
+      </div>
+      <div id="emptyBookmarkState" class="empty-bookmark-state">
+        <i data-lucide="folder-heart"></i>
+        <p>자주 방문하는 취업 사이트 카드의 별 아이콘을 클릭하여 나만의 리스트를 만들어보세요!</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 JobHub. All rights reserved.</p>
+      <p class="footer-note">이 사이트는 국내 모든 유용한 구직 플랫폼들의 접근성을 돕기 위한 디렉토리 서비스입니다.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
